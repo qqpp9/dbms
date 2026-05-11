@@ -1,0 +1,83 @@
+Let us create a simple Sales Management System table. 
+Table: sales 
+CREATE TABLE sales ( 
+sale_id      
+  NUMBER PRIMARY KEY, 
+product_name   VARCHAR2(100), 
+quantity
+       NUMBER, 
+price_per_unit NUMBER, 
+sale_date  DATE    
+); 
+
+ 
+Stored Procedure (Insert Data) 
+Procedure: add_sale 
+CREATE OR REPLACE PROCEDURE add_sale ( 
+p_sale_id 
+       IN NUMBER, 
+p_product_name   IN VARCHAR2, 
+p_quantity
+       IN NUMBER, 
+p_price_per_unit IN NUMBER, 
+1 
+p_sale_date
+      IN DATE 
+) 
+IS 
+BEGIN 
+INSERT INTO sales ( 
+sale_id, 
+product_name, 
+quantity, 
+price_per_unit, 
+sale_date 
+) 
+VALUES ( 
+p_sale_id, 
+p_product_name, 
+p_quantity, 
+p_price_per_unit, 
+p_sale_date 
+); 
+COMMIT; 
+DBMS_OUTPUT.PUT_LINE('Sale record inserted successfully!'); 
+END; 
+/ 
+
+
+Run Procedure: 
+BEGIN 
+add_sale(1, 'Laptop', 2, 50000, SYSDATE); 
+END; 
+/ 
+
+
+Function (Calculate Total Sales) 
+Function: get_total_sales 
+CREATE OR REPLACE FUNCTION get_total_sales 
+RETURN NUMBER 
+IS 
+v_total NUMBER; 
+BEGIN 
+SELECT SUM(quantity * price_per_unit) 
+INTO v_total 
+FROM sales; 
+RETURN v_total; 
+END; 
+/ 
+
+Call Function: 
+SELECT get_total_sales AS total_sales FROM dual; 
+
+
+Insert multiple records: 
+BEGIN 
+add_sale(2, 'Mobile', 5, 20000, SYSDATE); 
+add_sale(3, 'Tablet', 3, 15000, SYSDATE); 
+END; 
+/ 
+
+
+Get total sales: 
+SELECT get_total_sales FROM dual;

@@ -1,0 +1,52 @@
+1. CREATE VIEWS: 
+View 1: Student Details: 
+CREATE VIEW Student_View AS 
+SELECT StudentID, Name, Email, Age, Address 
+FROM Student; 
+
+View 2: Course with Instructor: 
+CREATE VIEW Course_View AS 
+SELECT CourseID, CourseName, Credits, InstructorID 
+FROM Course; 
+
+View 3: Student Enrollment Details (Simple JOIN View): 
+CREATE VIEW Enrollment_View AS 
+SELECT StudentID, CourseID, EnrollmentDate 
+FROM Enrollment; 
+
+2. UPDATE USING VIEW: 
+Update student name using view: 
+UPDATE Student_View 
+SET Name = 'Sharvil' 
+WHERE StudentID = 101; 
+
+3. DELETE USING VIEW: 
+Delete student using view: 
+This query works because it is based on a single table. 
+DELETE FROM Student_View 
+WHERE StudentID = 102; 
+
+4. SELECT FROM VIEW: 
+SELECT * FROM Student_View; 
+SELECT * FROM Course_View; 
+
+
+Create Index on Student Name: 
+CREATE INDEX idx_student_name 
+ON Student(Name);
+ 
+Create Index on Course Name: 
+CREATE INDEX idx_course_name 
+ON Course(CourseName);
+ 
+Create Index on Enrollment: 
+CREATE INDEX idx_enrollment 
+ON Enrollment(StudentID, CourseID);
+ 
+Simple Query Executes Faster with Index: 
+SELECT * FROM Student 
+WHERE Name = 'Sharvil'; 
+
+Check Index: 
+SELECT index_name, table_name 
+FROM user_indexes;

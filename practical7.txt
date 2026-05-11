@@ -1,0 +1,186 @@
+1. Create Database & Collection: 
+Create / Switch Database: 
+use salesDB 
+
+Create Collection: 
+db.users.insertOne({ 
+name: "Initial User", 
+age: 25, 
+city: "Madrid", 
+total_spent: 1000 
+}) 
+
+2. Insert Data (CREATE): 
+Insert One Document: 
+db.users.insertOne({ 
+1 
+name: "Rahul", 
+age: 28, 
+city: "Delhi", 
+total_spent: 5000 
+}) 
+
+Insert Multiple Documents: 
+db.users.insertMany([ 
+{ name: "Amit", age: 30, city: "Mumbai", total_spent: 7000 }, 
+{ name: "Sara", age: 24, city: "London", total_spent: 3000 }, 
+{ name: "John", age: 35, city: "New York", total_spent: 9000 } 
+]) 
+
+3. Read Data (READ) 
+Get All Users: 
+db.users.find()
+ 
+Filter Data: 
+db.users.find({ city: "Delhi" })
+ 
+Pretty Output: 
+db.users.find().pretty() 
+
+
+4. Update Data (UPDATE): 
+Update One Record: 
+db.users.updateOne( 
+{ name: "Rahul" }, 
+{ $set: { age: 29 } } 
+) 
+
+Update Multiple Records: 
+db.users.updateMany( 
+{ city: "Mumbai" }, 
+{ $set: { city: "Pune" } } 
+) 
+
+5. Delete Data (DELETE): 
+Delete One: 
+db.users.deleteOne({ name: "Amit" }) 
+
+Delete Many: 
+db.users.deleteMany({ city: "Pune" }) 
+
+6. Aggregation Queries: 
+Total Sales: 
+db.users.aggregate([ 
+{ 
+} 
+]) 
+$group: { 
+_id: null, 
+total_sales: { $sum: "$total_spent" } 
+} 
+
+Average Age: 
+db.users.aggregate([ 
+{ 
+$group: { 
+_id: null, 
+avg_age: { $avg: "$age" } 
+} 
+} 
+]) 
+
+
+Sales by City: 
+db.users.aggregate([ 
+{ 
+} 
+]) 
+$group: { 
+_id: "$city", 
+total_sales: { $sum: "$total_spent" } 
+}
+
+ 
+7. Indexing (Performance Optimization): 
+Create Index on Name: 
+db.users.createIndex({ name: 1 }) 
+
+Create Compound Index: 
+db.users.createIndex({ city: 1, age: -1 }) 
+
+View Indexes: 
+db.users.getIndexes() 
+
+Performance Check: 
+db.users.find({ name: "Rahul" }).explain("executionStats") 
+
+
+1. Create Database & Collection: 
+use schoolDB 
+db.students.insertOne({ 
+name: "Initial Student", 
+age: 20, 
+course: "BCA", 
+marks: 75 
+}) ,
+
+2. Insert Data (CREATE): 
+db.students.insertMany([ 
+{ name: "Aman", age: 21, course: "BCA", marks: 80 }, 
+{ name: "Neha", age: 22, course: "BBA", marks: 70 }, 
+{ name: "Riya", age: 20, course: "BCA", marks: 85 }, 
+{ name: "John", age: 23, course: "MBA", marks: 90 }, 
+{ name: "Sara", age: 21, course: "BBA", marks: 60 } 
+]) 
+
+3. Read Data (READ): 
+Get all students: 
+db.students.find().pretty() 
+Students in BCA: 
+db.students.find({ course: "BCA" }) 
+Students with marks > 75: 
+db.students.find({ marks: { $gt: 75 } }) 
+
+4. Update Data (UPDATE): 
+Increase marks of Aman: 
+db.students.updateOne( 
+{ name: "Aman" }, 
+{ $set: { marks: 85 } } 
+) 
+
+Add new field (grade): 
+db.students.updateMany( 
+{}, 
+{ $set: { grade: "Not Assigned" } } 
+) 
+
+5. Delete Data (DELETE): 
+db.students.deleteOne({ name: "Sara" }) 
+
+6. Aggregation Queries: 
+Average Marks: 
+db.students.aggregate([ 
+{ 
+} 
+]) 
+$group: { 
+_id: null, 
+avg_marks: { $avg: "$marks" } 
+} 
+
+Total Students per Course: 
+db.students.aggregate([ 
+{ 
+$group: { 
+_id: "$course", 
+total_students: { $sum: 1 } 
+} 
+} 
+]) 
+
+Highest Marks: 
+db.students.aggregate([ 
+{ $sort: { marks: -1 } }, 
+{ $limit: 1 } 
+]) 
+
+
+7. Indexing: 
+Create index on course: 
+db.students.createIndex({ course: 1 }) 
+
+Create index on marks: 
+db.students.createIndex({ marks: -1 }) 
+
+8. Check Performance: 
+db.students.find({ course: "BCA" }).explain("executionStats") 

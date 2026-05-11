@@ -1,0 +1,38 @@
+1. INNER JOIN: 
+Shows only matching data (customers who placed orders) 
+SELECT c.customer_name, o.order_id 
+FROM Customers c 
+INNER JOIN Orders o 
+ON c.customer_id = o.customer_id; 
+
+• Only customers who have orders will appear. 
+
+2. LEFT JOIN: 
+Shows all customers (with or without orders) 
+SELECT c.customer_name, o.order_id 
+FROM Customers c 
+LEFT JOIN Orders o 
+ON c.customer_id = o.customer_id; 
+
+• All customers will be shown 
+• If no order → NULL 
+
+3. RIGHT JOIN: 
+Shows all orders (even if customer not found) 
+SELECT c.customer_name, o.order_id 
+FROM Customers c 
+RIGHT JOIN Orders o 
+ON c.customer_id = o.customer_id; 
+
+• All orders will be shown 
+• If customer missing → NULL
+ 
+4. FULL OUTER JOIN: 
+Shows everything (all customers + all orders) 
+SELECT c.customer_name, o.order_id 
+FROM Customers c 
+FULL OUTER JOIN Orders o 
+ON c.customer_id = o.customer_id; 
+
+• Shows all data 
+• Missing values → NULL 

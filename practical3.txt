@@ -1,0 +1,66 @@
+1. FILTERING USING WHERE CLAUSE: 
+Students above age 20 
+SELECT * FROM Student 
+WHERE Age > 20; 
+
+Students from Pune 
+SELECT * FROM Student 
+WHERE Address = 'Pune';
+ 
+Courses taught by InstructorID = 1 
+SELECT * FROM Course 
+WHERE InstructorID = 1; 
+
+2. SORTING USING ORDER BY CLAUSE: 
+Students sorted by Name (Alphabetical): 
+SELECT * FROM Student 
+ORDER BY Name; 
+
+Students sorted by Age (Descending): 
+SELECT * FROM Student 
+ORDER BY Age DESC; 
+
+Courses sorted by Credits: 
+SELECT * FROM Course 
+ORDER BY Credits; 
+
+3. GROUP BY (Aggregation): 
+Count students per course: 
+SELECT CourseID, COUNT(StudentID) AS Total_Students 
+FROM Enrollment 
+GROUP BY CourseID; 
+
+Average age of students: 
+SELECT AVG(Age) AS Average_Age 
+FROM Student; 
+
+Maximum age: 
+SELECT MAX(Age) FROM Student; 
+
+4. NESTED SUBQUERIES: 
+Students enrolled in CourseID = 201 
+SELECT Name 
+FROM Student 
+WHERE StudentID IN ( 
+SELECT StudentID 
+FROM Enrollment 
+WHERE CourseID = 201 
+); 
+
+Courses taken by StudentID = 101 
+SELECT CourseName 
+FROM Course 
+WHERE CourseID IN ( 
+SELECT CourseID 
+FROM Enrollment 
+3 
+WHERE StudentID = 101 
+); 
+
+Students having maximum age: 
+SELECT Name 
+FROM Student 
+WHERE Age = ( 
+SELECT MAX(Age) 
+FROM Student 
+);

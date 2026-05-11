@@ -1,0 +1,62 @@
+1. Instructor Table: 
+CREATE TABLE Instructor ( 
+InstructorID NUMBER PRIMARY KEY, 
+Name VARCHAR2(100), 
+Email VARCHAR2(100) UNIQUE, 
+Department VARCHAR2(50) 
+); 
+
+2. Student Table: 
+CREATE TABLE Student ( 
+StudentID NUMBER PRIMARY KEY, 
+Name VARCHAR2(100), 
+Email VARCHAR2(100) UNIQUE, 
+Age NUMBER, 
+Address VARCHAR2(255) 
+); 
+
+3. Course Table: 
+One Instructor → Many Courses → One-to-Many 
+CREATE TABLE Course ( 
+CourseID NUMBER PRIMARY KEY, 
+CourseName VARCHAR2(100), 
+Credits NUMBER, 
+InstructorID NUMBER, 
+5 
+CONSTRAINT fk_instructor 
+FOREIGN KEY (InstructorID) 
+REFERENCES Instructor(InstructorID) 
+ON DELETE CASCADE 
+); 
+
+4. Enrollment Table (Many-to-Many): 
+Connects Student and Course → Many-to-Many 
+CREATE TABLE Enrollment ( 
+EnrollmentID NUMBER PRIMARY KEY, 
+StudentID NUMBER, 
+CourseID NUMBER, 
+EnrollmentDate DATE, 
+CONSTRAINT fk_student 
+FOREIGN KEY (StudentID) 
+REFERENCES Student(StudentID) 
+ON DELETE CASCADE, 
+CONSTRAINT fk_course 
+FOREIGN KEY (CourseID) 
+REFERENCES Course(CourseID) 
+ON DELETE CASCADE 
+);
+
+1. Display Students with Courses: 
+SELECT s.Name, c.CourseName 
+FROM Student s 
+JOIN Enrollment e ON s.StudentID = e.StudentID 
+JOIN Course c ON e.CourseID = c.CourseID; 
+2. Display Courses with Instructor: 
+SELECT c.CourseName, i.Name AS Instructor 
+FROM Course c 
+JOIN Instructor i ON c.InstructorID = i.InstructorID; 
+3. Students in a Specific Course: 
+SELECT s.Name 
+FROM Student s 
+JOIN Enrollment e ON s.StudentID = e.StudentID 
+WHERE e.CourseID = 201;
